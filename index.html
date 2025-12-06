@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio FM - Premium Radio Station Template</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #FF6B35;
+            --navy: #1A2B4A;
+            --black: #121212;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #2D2D2D;
+            --medium-gray: #E0E0E0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--navy), var(--black));
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            margin-left: 12px;
+            font-weight: 700;
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .logo-icon {
+            font-size: 2.8rem;
+            color: var(--orange);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        nav ul li a:hover {
+            color: var(--orange);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--orange);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(26, 43, 74, 0.8)), url('https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--orange);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        section {
+            margin-bottom: 5rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--navy);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--orange);
+            border-radius: 2px;
+        }
+        
+        /* Player Widget */
+        .player-widget {
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .player-widget:hover {
+            transform: translateY(-5px);
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        
+        .album-art {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--navy), var(--black));
+            margin-right: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .track-info {
+            flex: 1;
+        }
+        
+        .track-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+        
+        .track-artist {
+            color: var(--dark-gray);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .track-album {
+            color: var(--orange);
+            font-weight: 600;
+        }
+        
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin: 0 1rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .control-btn:hover {
+            color: var(--orange);
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+        
+        .play-btn {
+            background-color: var(--orange);
+            color: var(--white);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.5);
+        }
+        
+        .progress-container {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background-color: var(--medium-gray);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--orange);
+            width: 30%;
+            border-radius: 3px;
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .volume-control i {
+            margin-right: 0.8rem;
+            color: var(--navy);
+            font-size: 1.2rem;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 5px;
+            background: var(--medium-gray);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--orange);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Program List */
+        .program-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .program-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .program-time {
+            background: linear-gradient(to right, var(--navy), var(--black));
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .live-indicator {
+            background-color: var(--orange);
+            color: var(--white);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .program-content {
+            padding: 1.8rem;
+        }
+        
+        .program-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--navy);
+        }
+        
+        .program-host {
+            color: var(--orange);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .program-host i {
+            margin-right: 0.5rem;
+        }
+        
+        .program-desc {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .program-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .program-tag {
+            background-color: rgba(26, 43, 74, 0.1);
+            color: var(--navy);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Blog Section */
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--navy), var(--black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blog-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+        
+        .blog-content {
+            padding: 1.8rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .blog-date {
+            color: var(--orange);
+            font-weight: 600;
+        }
+        
+        .blog-category {
+            color: var(--navy);
+            font-weight: 600;
+        }
+        
+        .blog-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        
+        .blog-excerpt {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .read-more {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .read-more i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .gallery-item {
+            height: 240px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--navy), var(--black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        .gallery-item i {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover i {
+            transform: scale(1.2);
+        }
+        
+        /* Contact Form */
+        .contact-form-container {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+        
+        .contact-info {
+            flex: 1;
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-info h3 {
+            color: var(--orange);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-detail i {
+            font-size: 1.5rem;
+            color: var(--orange);
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+        
+        .contact-detail div h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .contact-detail div p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .contact-form {
+            flex: 2;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .submit-btn i {
+            margin-left: 0.5rem;
+        }
+        
+        /* Social Links */
+        .social-links-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy), var(--black));
+            color: var(--white);
+            margin: 0 0.8rem;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-link:hover {
+            background: var(--orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--navy), var(--black));
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--orange);
+            margin-bottom: 1.8rem;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--orange);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--orange);
+            padding-left: 5px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #e55a2b;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .contact-form-container {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .player-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .album-art {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+            }
+            
+            .program-list, .blog-posts, .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 6rem 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .player-controls {
+                flex-wrap: wrap;
+            }
+            
+            .control-btn {
+                margin: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-broadcast-tower logo-icon"></i>
+                <h1>Radio FM</h1>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#player">Listen Live</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Your Ultimate Radio Experience</h2>
+            <p>Tune in to Radio FM for the best music, news, and entertainment 24/7. Broadcasting quality content since 2005.</p>
+            <a href="#player" class="cta-button">Listen Live Now <i class="fas fa-play-circle"></i></a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Player Widget -->
+        <section id="player">
+            <h2 class="section-title">Live Player</h2>
+            <div class="player-widget">
+                <div class="player-info">
+                    <div class="album-art">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="track-info">
+                        <div class="track-title">Summer Vibes</div>
+                        <div class="track-artist">The Ocean Sound</div>
+                        <div class="track-album">Chill Beats Vol. 3</div>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>1:24</span>
+                        <span>4:32</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                </div>
+                <div class="player-controls">
+                    <button class="control-btn"><i class="fas fa-step-backward"></i></button>
+                    <button class="control-btn"><i class="fas fa-backward"></i></button>
+                    <button class="control-btn play-btn"><i class="fas fa-play"></i></button>
+                    <button class="control-btn"><i class="fas fa-forward"></i></button>
+                    <button class="control-btn"><i class="fas fa-step-forward"></i></button>
+                </div>
+                <div class="volume-control">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" min="0" max="100" value="80" class="volume-slider">
+                </div>
+            </div>
+        </section>
+
+        <!-- Program List -->
+        <section id="programs">
+            <h2 class="section-title">Our Programs</h2>
+            <div class="program-list">
+                <div class="program-card">
+                    <div class="program-time">
+                        <span>06:00 - 09:00</span>
+                        <span class="live-indicator">LIVE NOW</span>
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title">Morning Wake Up</h3>
+                        <div class="program-host"><i class="fas fa-user"></i> Host: DJ Alex</div>
+                        <p class="program-desc">Start your day with the latest hits, morning news, and positive energy to kickstart your morning routine.</p>
+                        <div class="program-tags">
+                            <span class="program-tag">Music</span>
+                            <span class="program-tag">News</span>
+                            <span class="program-tag">Entertainment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">
+                        <span>09:00 - 12:00</span>
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title">Midday Mix</h3>
+                        <div class="program-host"><i class="fas fa-user"></i> Host: Sarah Johnson</div>
+                        <p class="program-desc">The perfect soundtrack for your productive morning with a mix of pop, rock, and indie favorites.</p>
+                        <div class="program-tags">
+                            <span class="program-tag">Pop</span>
+                            <span class="program-tag">Rock</span>
+                            <span class="program-tag">Indie</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">
+                        <span>12:00 - 15:00</span>
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title">Lunch Beat</h3>
+                        <div class="program-host"><i class="fas fa-user"></i> Host: Mike Davis</div>
+                        <p class="program-desc">Energetic tunes and interactive segments to power through your afternoon with high energy.</p>
+                        <div class="program-tags">
+                            <span class="program-tag">Energy</span>
+                            <span class="program-tag">Interactive</span>
+                            <span class="program-tag">Top 40</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">
+                        <span>15:00 - 18:00</span>
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title">Drive Time</h3>
+                        <div class="program-host"><i class="fas fa-user"></i> Host: Emma Wilson</div>
+                        <p class="program-desc">The perfect companion for your journey home with traffic updates, news, and great music.</p>
+                        <div class="program-tags">
+                            <span class="program-tag">Traffic</span>
+                            <span class="program-tag">News</span>
+                            <span class="program-tag">Commute</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">
+                        <span>18:00 - 21:00</span>
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title">Evening Vibes</h3>
+                        <div class="program-host"><i class="fas fa-user"></i> Host: Chris Taylor</div>
+                        <p class="program-desc">Relax and unwind with smooth tunes, artist interviews, and thoughtful conversation.</p>
+                        <div class="program-tags">
+                            <span class="program-tag">Chill</span>
+                            <span class="program-tag">Interviews</span>
+                            <span class="program-tag">Conversation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">
+                        <span>21:00 - 00:00</span>
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title">Night Waves</h3>
+                        <div class="program-host"><i class="fas fa-user"></i> Host: DJ Nova</div>
+                        <p class="program-desc">Electronic and ambient sounds mixed with deep conversations for the night owls.</p>
+                        <div class="program-tags">
+                            <span class="program-tag">Electronic</span>
+                            <span class="program-tag">Ambient</span>
+                            <span class="program-tag">Deep Talk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog">
+            <h2 class="section-title">Latest from Our Blog</h2>
+            <div class="blog-posts">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">June 15, 2023</span>
+                            <span class="blog-category">Music</span>
+                        </div>
+                        <h3 class="blog-title">Top 10 Summer Hits of 2023</h3>
+                        <p class="blog-excerpt">Discover the songs that are dominating the charts this summer season and learn about the artists behind them.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">June 10, 2023</span>
+                            <span class="blog-category">Interview</span>
+                        </div>
+                        <h3 class="blog-title">Interview with Rising Star: Maya</h3>
+                        <p class="blog-excerpt">We sat down with the breakout artist to discuss her new album, creative process, and sources of inspiration.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">June 5, 2023</span>
+                            <span class="blog-category">Industry</span>
+                        </div>
+                        <h3 class="blog-title">The Evolution of Radio in the Digital Age</h3>
+                        <p class="blog-excerpt">How radio has adapted and thrived in the era of streaming services and on-demand content.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-compact-disc"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-concert"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-music"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact">
+            <h2 class="section-title">Send Us Your Feedback</h2>
+            <div class="contact-form-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Our Studio</h4>
+                            <p>123 Radio Street, Media City, MC 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>+1 (234) 567-8900</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p>info@radiofm.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 9:00 - 18:00</p>
+                            <p>Saturday: 10:00 - 16:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="feedback-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Enter subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" placeholder="Enter your message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Links -->
+        <div class="social-links-container">
+            <h3 class="section-title">Follow Us</h3>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-spotify"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About Radio FM</h3>
+                <p>Radio FM is your premier destination for music, news, and entertainment. Broadcasting 24/7 with the best content for our listeners since 2005.</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address">
+                    <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#player">Listen Live</a>
+                <a href="#programs">Programs</a>
+                <a href="#blog">Blog</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-column">
+                <h3>Programs</h3>
+                <a href="#">Morning Wake Up</a>
+                <a href="#">Midday Mix</a>
+                <a href="#">Lunch Beat</a>
+                <a href="#">Drive Time</a>
+                <a href="#">Evening Vibes</a>
+                <a href="#">Night Waves</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Radio Street, Media City, MC 12345</p>
+                <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                <p><i class="fas fa-envelope"></i> info@radiofm.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9:00-18:00</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Radio FM. All rights reserved. 
+        </div>
+    </footer>
+
+    <script>
+        // Player functionality
+        const playBtn = document.querySelector('.play-btn');
+        const playIcon = playBtn.querySelector('i');
+        let isPlaying = false;
+        
+        playBtn.addEventListener('click', function() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+                // In a real implementation, this would start the audio stream
+                document.querySelector('.track-title').textContent = "Summer Vibes - Playing Now";
+            } else {
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                // In a real implementation, this would pause the audio stream
+                document.querySelector('.track-title').textContent = "Summer Vibes";
+            }
+        });
+        
+        // Form submission
+        const feedbackForm = document.getElementById('feedback-form');
+        feedbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your feedback! We appreciate your message and will get back to you soon.');
+            feedbackForm.reset();
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            if (nav.classList.contains('active')) {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .cta-button').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Progress bar animation
+        function updateProgressBar() {
+            const progress = document.querySelector('.progress');
+            let width = parseInt(progress.style.width) || 30;
+            
+            if (isPlaying) {
+                width += 0.5;
+                if (width > 100) width = 0;
+                progress.style.width = width + '%';
+            }
+            
+            setTimeout(updateProgressBar, 1000);
+        }
+        
+        updateProgressBar();
+    </script>
+</body>
+</html>
